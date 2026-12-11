@@ -11,6 +11,19 @@ download_data(
 
 
 # 2. Clean the occurrences
+occurrences <- readr::read_csv(
+  "data-raw/occurrences.csv",
+  col_types = readr::cols(
+    .default = readr::col_character(),
+    decimalLatitude = readr::col_double(),
+    decimalLongitude = readr::col_double()
+  )
+)
+
+occurrences_clean <- clean_occurrences(
+  occurrences,
+  exclude_status = c("failed", "extirpated", "eradicated")
+)
 
 
 # 3. Analyse
