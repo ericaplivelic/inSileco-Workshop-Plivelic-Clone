@@ -27,6 +27,9 @@ occurrences_clean <- clean_occurrences(
 
 
 # 3. Analyse
+# Count the records each year, by status and record type, and save the table
+records <- summarise_records(occurrences_clean)
+readr::write_csv(records, "outputs/records.csv")
 
 
 # 4. Plot, and save the figure to outputs/
