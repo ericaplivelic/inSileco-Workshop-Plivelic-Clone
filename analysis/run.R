@@ -31,6 +31,14 @@ occurrences_clean <- clean_occurrences(
 records <- summarise_records(occurrences_clean)
 readr::write_csv(records, "outputs/records.csv")
 
+# How many watersheds the round goby had reached by the end of each year
+spread <- summarise_spread(occurrences_clean)
+readr::write_csv(spread, "outputs/spread.csv")
+
+# Fit the logistic curve (slow start, fast spread, ceiling) to that count
+parameters <- fit_spread(spread)
+readr::write_csv(parameters, "outputs/parameters.csv")
+
 
 # 4. Plot, and save the figure to outputs/
 
